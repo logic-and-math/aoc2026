@@ -63,12 +63,7 @@ fn p1(
     }
 }
 
-fn p2(
-    current_index: usize,
-    current_number: u32,
-    buttons: &Vec<Vec<char>>,
-    results: &mut HashSet<u32>,
-) {
+fn p2(current_number: u32, buttons: &Vec<Vec<char>>, results: &mut HashSet<u32>) {
     for b in buttons {
         let new_number = get_new_number(current_number, &b);
         if new_number.to_string().len() > 4 {
@@ -81,7 +76,7 @@ fn p2(
 
         results.insert(new_number);
 
-        p2(current_index + 1, new_number, buttons, results);
+        p2(new_number, buttons, results);
     }
 }
 
@@ -95,13 +90,11 @@ fn main() {
         .map(|b| b.replace("[", "").replace("]", "").chars().collect())
         .collect();
 
-    println!("{:?}", buttons);
-
     let mut results: HashSet<u32> = HashSet::new();
     p1(0, 0, 3, &buttons, &mut results);
     println!("{:?}", results.iter().sum::<u32>());
 
     let mut results: HashSet<u32> = HashSet::new();
-    p2(0, 0, &buttons, &mut results);
+    p2(0, &buttons, &mut results);
     println!("{:?}", results.iter().sum::<u32>());
 }
